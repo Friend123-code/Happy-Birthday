@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry 💔</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff4da6;
+            --accent-light: #ffb6c1;
+            --bg-dark: #0c0c0c;
+            --bg-purple: #1a0b2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+             background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('imgf6.jpg');
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+            color: rgb(255, 255, 255);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        /* Animated Background Hearts */
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            animation: fall 8s linear infinite;
+            color: var(--accent);
+            opacity: 0.28;
+            text-shadow: 0 6px 18px rgba(255,77,166,0.25);
+            will-change: transform, opacity;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-140px) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.2;
+            }
+
+            50% {
+                transform: translateY(40vh) rotate(180deg) scale(1.05);
+                opacity: 0.32;
+            }
+
+            90% {
+                opacity: 0.22;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Main Card */
+        .card {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            width: 100%;
+            padding: 50px 40px;
+            text-align: center;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            box-shadow:
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 182, 193, 0.15);
+            animation: cardFadeIn 1s ease;
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Sad Emoji Animation */
+        .sad-emoji {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 20px;
+            animation: sadPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes sadPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            background: linear-gradient(45deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            color: #ffdcec;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .message p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #ff1493);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 77, 166, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 77, 166, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 182, 193, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .response-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-accept:hover {
+            box-shadow: 0 12px 35px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-reject {
+            background: transparent;
+            border: 2px solid rgba(255, 182, 193, 0.25);
+            color: var(--accent-light);
+        }
+
+        .btn-reject:hover {
+            background: rgba(255, 77, 166, 0.1);
+        }
+
+        /* Decorative Elements */
+        .heart-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            color: var(--accent-light);
+            opacity: 0.5;
+        }
+
+        .heart-divider::before,
+        .heart-divider::after {
+            content: '';
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, var(--accent-light));
+        }
+
+        .heart-divider::after {
+            background: linear-gradient(90deg, var(--accent-light), transparent);
+        }
+
+        /* Footer Text */
+        .footer-text {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: rgba(255, 220, 236, 0.6);
+        }
+
+        /* Music Controls */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 105, 180, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 182, 193, 0.2);
+        }
+
+        .music-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.15);
+        }
+
+        /* Feedback Messages */
+        .feedback {
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback-accept {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            color: #90EE90;
+        }
+
+        .feedback-reject {
+            background: rgba(255, 182, 193, 0.1);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            color: var(--accent-light);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 500px) {
+            .card {
+                padding: 35px 25px;
+            }
+
+            .sad-emoji {
+                font-size: 60px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Infinite Apology Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255, 77, 166, 0.95), rgba(255, 20, 147, 0.95));
+            padding: 35px 45px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 77, 166, 0.3);
+            animation: modalPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 350px;
+            width: 90%;
+        }
+
+        @keyframes modalPop {
+            0% {
+                transform: scale(0) rotate(-10deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .modal-emoji {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 15px;
+            animation: modalEmojiBounce 0.6s ease infinite alternate;
+        }
+
+        @keyframes modalEmojiBounce {
+            from {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            to {
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+
+        .modal h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .modal-btn-yes {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .modal-btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+        }
+
+        .modal-btn-no {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .modal-btn-no:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-counter {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Hearts -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- Audio Player: use same behavior as `sorry.html` -->
+    <audio id="sorry-audio" src="aud1.mp3" preload="auto" loop></audio>
+
+    <!-- Main Card -->
+    <div class="card">
+        <span class="sad-emoji">😔</span>
+        <h1>I'm Really Sorry</h1>
+
+        <div class="message" id="message">
+            <p>I didn't mean to hurt you. I truly care about you <span class="highlight">so much</span>, and I hope
+                you'll find it in your heart to forgive me.</p>
+                <p>Acting like nothing was heppend to me without talking to you but  it's hurts a lot so comeback please?</p>
+            <p>Your friendship means the <span class="highlight">world</span> to me
+            <p>I promise to be better and make it up to you. You mean <span class="highlight">everything</span> to me.
+            </p>
+        </div>
+
+        <div class="heart-divider">💔</div>
+
+        <div class="actions">
+            <a href="birthday.html" class="btn btn-primary">← Back to Birthday</a>
+
+            <div class="response-btns">
+                <button class="btn btn-accept" id="acceptBtn">💚 Sorry Accepted</button>
+                <button class="btn btn-reject" id="rejectBtn">Need Time</button>
+            </div>
+        </div>
+
+        <div class="feedback feedback-accept" id="acceptFeedback">
+            Thank you for forgiving me! 💖 I promise to be better.
+        </div>
+
+        <div class="feedback feedback-reject" id="rejectFeedback">
+            I understand. I will wait and give you space. Take all the time you need. 💜
+        </div>
+
+        <p class="footer-text">Every moment without you feels incomplete...</p>
+    </div>
+
+    <!-- Infinite Apology Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <span class="modal-emoji" id="modalEmoji">🥺</span>
+            <h2 id="modalTitle">Please?</h2>
+            <p id="modalText">Will you forgive me?</p>
+            <div class="modal-btns">
+                <button class="modal-btn modal-btn-yes" id="modalYes">💚 Yes!</button>
+                <button class="modal-btn modal-btn-no" id="modalNo">No 😢</button>
+            </div>
+            <p class="modal-counter" id="modalCounter"></p>
+        </div>
+    </div>
+
+    <script>
+        // Audio handling (adapted from `sorry.html`) -------------------------------------------------
+        const sorryAudio = document.getElementById('sorry-audio');
+        try { sorryAudio.loop = true; } catch (e) {}
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const from = sessionStorage.getItem('navigatedFrom');
+                if (from === 'birthday-to-sorry') {
+                    try { sorryAudio.volume = 0; } catch (e) {}
+                    sorryAudio.play().then(() => {
+                        try { sessionStorage.removeItem('navigatedFrom'); } catch (e) {}
+                        const target = 0.9;
+                        const start = Date.now();
+                        const dur = 700;
+                        const id = setInterval(() => {
+                            const t = Math.min(1, (Date.now() - start) / dur);
+                            try { sorryAudio.volume = t * target; } catch (e) {}
+                            if (t >= 1) clearInterval(id);
+                        }, 20);
+                    }).catch(() => {});
+                } else {
+                    try { sorryAudio.play().catch(() => {}); } catch (e) {}
+                }
+            } catch (e) { try { sorryAudio.play().catch(() => {}); } catch (e) {} }
+        });
+
+        function unlockSorryAudioOnGesture() {
+            const unlock = () => { try { sorryAudio.play().catch(() => {}); } catch (e) {} };
+            ['click', 'touchstart', 'keydown'].forEach(evt => {
+                const handler = function() {
+                    unlock();
+                    ['click', 'touchstart', 'keydown'].forEach(ev => window.removeEventListener(ev, handler));
+                };
+                window.addEventListener(evt, handler, { once: true, passive: true });
+            });
+        }
+        unlockSorryAudioOnGesture();
+
+        window.addEventListener('pageshow', () => { try { sorryAudio.play().catch(() => {}); } catch (e) {} });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) try { sorryAudio.play().catch(() => {}); } catch (e) {} });
+        window.addEventListener('focus', () => { try { sorryAudio.play().catch(() => {}); } catch (e) {} });
+
+        window.addEventListener('pagehide', () => { try { sorryAudio.pause(); } catch (e) {} });
+        window.addEventListener('beforeunload', () => { try { sorryAudio.pause(); } catch (e) {} });
+
+        // small helper: fade audio out then navigate
+        function fadeAndNavigate(href, dur = 600) {
+            try {
+                try { sessionStorage.setItem('navigatedFrom', 'sorry-to-birthday'); } catch (e) {}
+                const start = Date.now();
+                const fromVol = (typeof sorryAudio.volume === 'number') ? sorryAudio.volume : 1;
+                const tick = setInterval(() => {
+                    const t = Math.min(1, (Date.now() - start) / dur);
+                    try { sorryAudio.volume = fromVol * (1 - t); } catch (e) {}
+                    if (t >= 1) {
+                        clearInterval(tick);
+                        try { sorryAudio.pause(); } catch (e) {}
+                        window.location.href = href;
+                    }
+                }, 20);
+            } catch (e) { window.location.href = href; }
+        }
+
+        // Pause/fade when clicking the back link
+        const backLink = document.querySelector('a[href="birthday.html"]');
+        if (backLink) {
+            backLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                fadeAndNavigate(backLink.getAttribute('href'));
+            });
+        }
+        
+        // (tracking removed)
+        
+        // Background Hearts
+        const bgHearts = document.getElementById('bgHearts');
+        const heartEmojis = ['💔', '💕', '💗', '🩷', '💜', '💖'];
+        // increase count and vary opacity/sizes/speeds for a more intense effect
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('span');
+            heart.className = 'bg-heart';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (24 + Math.random() * 40) + 'px';
+            heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+            heart.style.animationDelay = (Math.random() * 6) + 's';
+            // give each heart a slightly different peak opacity
+            heart.style.opacity = (0.18 + Math.random() * 0.3).toString();
+            bgHearts.appendChild(heart);
+        }
+
+        // Response Buttons
+        const acceptBtn = document.getElementById('acceptBtn');
+        const rejectBtn = document.getElementById('rejectBtn');
+        const acceptFeedback = document.getElementById('acceptFeedback');
+        const rejectFeedback = document.getElementById('rejectFeedback');
+
+        acceptBtn.addEventListener('click', () => {
+            acceptBtn.disabled = true;
+            rejectBtn.disabled = true;
+            acceptBtn.textContent = '✓ Accepted';
+            acceptFeedback.classList.add('show');
+            rejectFeedback.classList.remove('show');
+
+            // Navigate back after short delay
+            setTimeout(() => {
+                window.location.href = 'birthday.html';
+            }, 2000);
+        });
+
+        rejectBtn.addEventListener('click', () => {
+            // Show the infinite modal
+            modalOverlay.classList.add('show');
+            noCount = 0;
+            updateModalContent();
+            positionModal();
+        });
+
+        // Infinite Modal Logic
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modal = document.getElementById('modal');
+        const modalYes = document.getElementById('modalYes');
+        const modalNo = document.getElementById('modalNo');
+        const modalEmoji = document.getElementById('modalEmoji');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+        const modalCounter = document.getElementById('modalCounter');
+
+        let noCount = 0;
+
+        const messages = [
+            { emoji: '🥺', title: 'Please?', text: 'Will you forgive me?' },
+            { emoji: '😢', title: 'Pretty Please?', text: 'I really am sorry...' },
+            { emoji: '🙏', title: 'I\'m begging!', text: 'Please forgive me?' },
+            { emoji: '💔', title: 'My heart hurts', text: 'Can you find it in your heart?' },
+            { emoji: '😭', title: 'Please...', text: 'I\'ll do anything!' },
+            { emoji: '🥹', title: 'One more chance?', text: 'I promise to be better!' },
+            { emoji: '🫂', title: 'For our Friendship?', text: 'Will you forgive me please?' },
+            { emoji: '😿', title: 'I miss you', text: 'Please say yes?' },
+            { emoji: '🌹', title: 'Accept my apology?', text: 'I truly mean it!' },
+            { emoji: '💝', title: 'With all my heart', text: 'I\'m so sorry!' }
+        ];
+
+        function updateModalContent() {
+            const msg = messages[noCount % messages.length];
+            modalEmoji.textContent = msg.emoji;
+            modalTitle.textContent = msg.title;
+            modalText.textContent = msg.text;
+           modalCounter.textContent =
+  noCount > 0
+    ? `You've said no ${noCount} time${noCount > 1 ? 's' : ''}... 😢`
+    : '';
+
+        }
+
+        function positionModal() {
+            const padding = 20;
+            const maxX = window.innerWidth - modal.offsetWidth - padding;
+            const maxY = window.innerHeight - modal.offsetHeight - padding;
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
+
+            modal.style.left = randomX + 'px';
+            modal.style.top = randomY + 'px';
+
+            // Reset animation
+            modal.style.animation = 'none';
+            modal.offsetHeight; // Trigger reflow
+            modal.style.animation = 'modalPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        }
+
+        modalYes.addEventListener('click', () => {
+            modalOverlay.classList.remove('show');
+            acceptBtn.disabled = true;
+            rejectBtn.disabled = true;
+            acceptBtn.textContent = '✓ Accepted';
+            acceptFeedback.classList.add('show');
+
+            // Navigate back after delay
+            setTimeout(() => {
+                window.location.href = 'birthday.html';
+            }, 2000);
+        });
+
+        modalNo.addEventListener('click', () => {
+            noCount++;
+            updateModalContent();
+            positionModal();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My friend 💖</title>
+    <link rel="preload" as="audio" href="aud.mp3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --accent: #ff4da6;
+            --accent-2: #ffb6c1;
+            --bg-1: #0c0c0c;
+            --bg-2: #1a0b2e;
+            --glass: rgba(255, 182, 193, 0.05);
+            --sans-font: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --script-font: 'Great Vibes', cursive;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important;
+        }
+        
+        /* ====== HEART CURSOR ====== */
+        .cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            font-size: 30px;
+            color: #ff4da6;
+            text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff4da6;
+            filter: drop-shadow(0 0 8px rgba(255, 77, 166, 0.7));
+        }
+        
+        .cursor-follower {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            font-size: 60px;
+            color: rgba(255, 105, 180, 0.3);
+            opacity: 0.5;
+        }
+        
+        /* ====== GLITTER BACKGROUND ====== */
+        body {
+            font-family: var(--sans-font);
+            background: 
+                radial-gradient(2px 2px at 40px 60px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(3px 3px at 20px 100px, rgba(255,255,255,0.2), transparent),
+                radial-gradient(2px 2px at 100px 40px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(3px 3px at 150px 200px, rgba(255,255,255,0.2), transparent),
+                linear-gradient(45deg, #0c0c0c, #1a0b2e, #2d1b69);
+            background-size: 300px 300px;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            animation: twinkle 8s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { background-position: 0 0, 0 0, 0 0, 0 0; }
+            50% { background-position: 100px 100px, 150px 150px, 200px 200px, 250px 250px; }
+        }
+        
+        /* ====== HER PHOTO ON LEFT SIDE ====== */
+        #her-photo {
+            position: fixed;
+            left: 30px;
+            top: 200px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255, 105, 180, 0.7);
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+            z-index: 100;
+            display: none;
+            animation: fadeInPhoto 2s forwards;
+        }
+        
+        #her-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        #her-photo::after {
+            content: 'Always in my heart 💖';
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: #ffb6c1;
+            font-size: 16px;
+            text-shadow: 0 0 5px #ff4da6;
+            font-family: cursive;
+        }
+        
+        @keyframes fadeInPhoto {
+            from { opacity: 0; transform: scale(0.8) rotate(-10deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        
+        /* ====== MISSING YOU MESSAGE ====== */
+        #missing-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #ffb6c1;
+            font-size: 24px;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff4da6;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 2s ease;
+            z-index: 1000;
+            display: none;
+        }
+        
+        /* ====== 3D CUBE GALLERY ====== */
+        .cube-container {
+            perspective: 1000px;
+            margin: 50px auto;
+            width: 100%;
+            max-width: 380px;
+            height: 380px;
+            position: relative;
+        }
+
+        .scene {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: cubeRotate 30s infinite linear;
+            transform-origin: center;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid rgba(255, 105, 180, 0.5);
+            box-shadow: 
+                0 0 30px rgba(255, 105, 180, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: all 0.5s ease;
+        }
+
+        .cube-face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cube-face:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        .cube-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .cube-face:hover .cube-caption {
+            transform: translateY(0);
+        }
+
+        /* Cube face positions */
+        .front  { transform: rotateY(0deg) translateZ(190px); }
+        .back   { transform: rotateY(180deg) translateZ(190px); }
+        .right  { transform: rotateY(90deg) translateZ(190px); }
+        .left   { transform: rotateY(-90deg) translateZ(190px); }
+        .top    { transform: rotateX(90deg) translateZ(190px); }
+        .bottom { transform: rotateX(-90deg) translateZ(190px); }
+
+        /* Cube rotation animation */
+        @keyframes cubeRotate {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+
+        /* Cube Controls */
+        .cube-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: rgba(255, 105, 180, 0.2);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            color: #ffb6c1;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 105, 180, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        /* manual controls removed per user request */
+        
+        /* ====== REST OF YOUR STYLES (KEPT AS IS) ====== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,20,147,0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff4da6, #ffb6c1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 77, 166, 0.3);
+            font-family: var(--script-font);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ffb6c1;
+            margin-bottom: 20px;
+        }
+        
+        /* Photo Gallery */
+        .gallery-section {
+            margin: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #ffb6c1;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff4da6, transparent);
+        }
+        
+        /* Message Section */
+        .message-section {
+            background: rgba(255, 182, 193, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 1px solid rgba(255, 182, 193, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-section::before {
+            content: '💖';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+        
+        .message-content {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+        
+        .highlight {
+            color: #ff4da6;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        /* Sliding Image Gallery */
+        .slider-section {
+            margin: 60px 0;
+            overflow: hidden;
+        }
+        
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        .slider {
+            display: flex;
+            width: 500%;
+            height: 100%;
+            animation: slide 25s infinite;
+        }
+        .slide {
+            width: 20%;
+            height: 100%; 
+            position: relative;
+        }
+        
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 30px;
+            color: white;
+        }
+        
+        @keyframes slide {
+            0%, 18% { transform: translateX(0); }
+            20%, 38% { transform: translateX(-20%); }
+            40%, 58% { transform: translateX(-40%); }
+            60%, 78% { transform: translateX(-60%); }
+            80%, 100% { transform: translateX(-80%); }
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .heartbeat {
+            font-size: 3rem;
+            color: #ff4da6;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 20px;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .missing-text {
+            font-size: 1.8rem;
+            color: #ffb6c1;
+            margin-bottom: 20px;
+            font-family: cursive;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .cube-container {
+                height: 300px;
+                max-width: 300px;
+            }
+            
+            .front  { transform: rotateY(0deg) translateZ(150px); }
+            .back   { transform: rotateY(180deg) translateZ(150px); }
+            .right  { transform: rotateY(90deg) translateZ(150px); }
+            .left   { transform: rotateY(-90deg) translateZ(150px); }
+            .top    { transform: rotateX(90deg) translateZ(150px); }
+            .bottom { transform: rotateX(-90deg) translateZ(150px); }
+            
+            .slider-container {
+                height: 300px;
+            }
+            
+            .message-section {
+                padding: 20px;
+            }
+            
+            .message-content {
+                font-size: 1rem;
+            }
+            
+            .cursor, .cursor-follower {
+                display: none;
+            }
+            
+            #her-photo {
+                width: 120px;
+                height: 120px;
+                left: 15px;
+                top: 150px;
+            }
+            
+            #her-photo::after {
+                font-size: 12px;
+                bottom: -30px;
+            }
+        }
+        
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.3);
+            font-size: 20px;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 105, 180, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .music-player input[type="range"] {
+            width: 110px;
+            appearance: none;
+            background: transparent;
+        }
+
+        .music-player input[type="range"]::-webkit-slider-runnable-track{
+            height:6px; border-radius:6px; background: linear-gradient(90deg,var(--accent),var(--accent-2));
+        }
+
+        .music-player input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none; width:14px; height:14px; border-radius:50%; background: white; margin-top: -4px; box-shadow:0 0 6px rgba(0,0,0,0.3);} 
+        
+        
+        .music-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .music-btn:hover {
+            color: #ff4da6;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- ====== HEART CURSOR ====== -->
+    <div class="cursor">❤️</div>
+    <div class="cursor-follower">❤️</div>
+    
+    <!-- ====== HER PHOTO ON LEFT ====== -->
+    <div id="her-photo">
+        <img src="imgf2.jpg" alt="Beautiful Smile">
+    </div>
+    
+    <!-- ====== MISSING YOU MESSAGE ====== -->
+    <div id="missing-msg">
+        Missing you so much... Every single day. 💝
+    </div>
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <!-- Music Player -->
+    <div class="music-player">
+        <audio id="bg-audio" src="aud.mp3" loop preload="auto"></audio>
+        <button class="music-btn" id="play-btn">▶️</button>
+        <button class="music-btn" id="pause-btn">⏸️</button>
+        <button class="music-btn" id="mute-btn" title="Mute/Unmute">🔈</button>
+        <span style="color: #ffb6c1; font-size: 0.9rem;">Birthday Song</span>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Happy Birthday, My Friend! 🎂</h1>
+            <p class="subtitle">To the most beautiful person in my life 💖</p>
+            <p class="subtitle">Every moment with you is a treasure I cherish forever</p>
+        </header>
+        
+        <!-- ====== 3D CUBE GALLERY ====== -->
+        <section class="gallery-section">
+            <h2 class="section-title">Happiiest Birthday Ramya 💕</h2>
+            
+            <!-- Cube Container -->
+            <div class="cube-container">
+                <!-- Auto-rotate controls -->
+                <div class="cube-controls">
+                    <button class="control-btn" id="rotate-pause">⏸️ Pause Rotation</button>
+                    <button class="control-btn" id="rotate-slow">🐢 Slow Speed</button>
+                    <button class="control-btn" id="rotate-fast">⚡ Fast Speed</button>
+                </div>
+                
+                <!-- The 3D Cube -->
+                <div class="scene">
+                    <div class="cube" id="main-cube">
+                        <!-- Front Face1 -->
+                        <div class="cube-face front">
+                            <img src="image6.jpg" alt="Memory 1">
+                            <div class="cube-caption">
+                                <h3>Your Beautiful Smile</h3>
+                                <p>Lights up my world every day</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Back Face2 -->
+                        <div class="cube-face back">
+                            <img src="imgf2.jpg" alt="Memory 2">
+                            <div class="cube-caption">
+                                <h3>Forever Grateful</h3>
+                                <p>For every moment with you</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Face3 -->
+                        <div class="cube-face right">
+                            <img src="image3.jpg" alt="Memory 3">
+                            <div class="cube-caption">
+                                <h3>My Favorite Person</h3>
+                                <p>Always on my mind</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Left Face4 -->
+                        <div class="cube-face left">
+                            <img src="image4.jpg" alt="Memory 4">
+                            <div class="cube-caption">
+                                <h3>Special Connection</h3>
+                                <p>Something I'll always treasure</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Top Face5 -->
+                        <div class="cube-face top">
+                            <img src="image1.jpg" alt="Memory 5">
+                            <div class="cube-caption">
+                                <h3>Hope for Tomorrow</h3>
+                                <p>Believing in us</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Bottom Face6 -->
+                        <div class="cube-face bottom">
+                            <img src="imgf11.jpg" alt="Memory 6">
+                            <div class="cube-caption">
+                                <h3>Always in My Heart</h3>
+                                <p>No matter what happens</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Manual controls removed per user request -->
+            </div>
+        </section>
+        
+        <!-- Message Section -->
+        <section class="message-section">
+            <div class="message-content">
+                <p>My Dearest <span class="highlight">[Her Name]</span>,</p>
+                <br>
+                <p>On your special day, I want you to know how incredibly grateful I am to have you in my life.</p>
+                <p>Your kindness, your laughter, and your beautiful soul have touched my heart in ways words can't describe.</p>
+                <br>
+                <p>Even though we're not talking right now, please know that I think about you every single day.</p>
+                <p>I miss our conversations, our laughs, and just being around you.</p>
+                <br>
+                <p>I made this website to show you how much you mean to me, and how much effort I'm willing to put into making things right.</p>
+                <p>You deserve all the happiness in the world, today and always.</p>
+                <br>
+                <p>Happy Birthday, my friend. I hope this day brings you as much joy as you've brought into my life.</p>
+                <br>
+                <p>With all my love,</p>
+                <p class="highlight">[Your Name]</p>
+            </div>
+        </section>
+        
+        <!-- Sliding Gallery -->
+        <section class="slider-section">
+            <h2 class="section-title"> Funny Moments With U 😂</h2>
+            <div class="slider-container">
+                <div class="slider">
+                    <!-- Slide 1 -->
+                    <div class="slide">
+                        <img src="imgf1.jpg" alt="Memory 1" class="slide-img">
+                        <div class="slide-overlay">
+                            <h3>That amazing day</h3>
+                            <p>I'll never forget how happy we were</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <img src="imgf7.jpg" alt="Memory 2" class="slide-img">
+                        <div class="slide-overlay">
+                            <h3>Your beautiful smile</h3>
+                            <p>The most precious thing in my world</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <img src="image3.jpg" alt="Memory 3" class="slide-img">
+                        <div class="slide-overlay">
+                            <h3>Be Cautious </h3>
+                            <p>Take care</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4 -->
+                    <div class="slide">
+                        <img src="imgf6.jpg" alt="Memory 4" class="slide-img">
+                        <div class="slide-overlay">
+                            <h3>Hope for the future</h3>
+                            <p>I believe in we will meet again</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5 -->
+                    <div class="slide">
+                        <img src="imgf11.jpg" alt="Memory 5" class="slide-img">
+                        <div class="slide-overlay">
+                            <h3>Always in my heart</h3>
+                            <p>No matter what happens, I'll always care</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <a href="Sorry1.html" class="heartbeat" aria-label="Say Sorry">💖</a>
+            <p>There is Something in this heart...</p>
+            <p>Click to open it...</p>
+             <p class="missing-text">Missing you more than words can say...</p>
+            <p>On this special day, I just want to say how much I miss you.</p>
+            <p>I hope we can talk again soon. You mean everything to me.</p>
+            <p style="margin-top: 20px; color: #ffb6c1; font-size: 1.2rem;">
+                With endless love,<br>
+                <span style="font-size: 1.5rem; color: #ff4da6;">[Your Name]</span>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ====== HEART CURSOR ======
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            // Main heart cursor
+            cursor.style.left = e.clientX - 15 + 'px';
+            cursor.style.top = e.clientY - 15 + 'px';
+            
+            // Follower heart with delay
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX - 30 + 'px';
+                cursorFollower.style.top = e.clientY - 30 + 'px';
+            }, 80);
+        });
+
+        // Hover effects for heart cursor
+        const hoverElements = document.querySelectorAll('.photo-card, button, .music-player, .cube-face, .arrow-btn, .control-btn');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(1.5) rotate(20deg)';
+                cursor.style.color = '#ff0066';
+                cursor.style.textShadow = '0 0 15px #ff0066, 0 0 30px #ff0066';
+                cursor.style.filter = 'drop-shadow(0 0 12px #ff0066)';
+                
+                cursorFollower.style.transform = 'scale(1.3)';
+                cursorFollower.style.color = 'rgba(255, 0, 102, 0.4)';
+                cursorFollower.style.opacity = '0.7';
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1) rotate(0deg)';
+                cursor.style.color = '#ff4da6';
+                cursor.style.textShadow = '0 0 10px #ff4da6, 0 0 20px #ff4da6';
+                cursor.style.filter = 'drop-shadow(0 0 8px rgba(255, 77, 166, 0.7))';
+                
+                cursorFollower.style.transform = 'scale(1)';
+                cursorFollower.style.color = 'rgba(255, 105, 180, 0.3)';
+                cursorFollower.style.opacity = '0.5';
+            });
+        });
+
+        // Click animation for heart
+        document.addEventListener('click', () => {
+            cursor.style.transform = 'scale(0.8) rotate(-20deg)';
+            cursor.style.color = '#ff0066';
+            
+            setTimeout(() => {
+                cursor.style.transform = 'scale(1) rotate(0deg)';
+                cursor.style.color = '#ff4da6';
+            }, 200);
+        });
+        
+        // ====== 3D CUBE CONTROLS ======
+        const cube = document.getElementById('main-cube');
+        let isRotating = true;
+        let rotationSpeed = 30;
+
+        // Pause/Resume Rotation
+        document.getElementById('rotate-pause').addEventListener('click', function() {
+            if (isRotating) {
+                cube.style.animationPlayState = 'paused';
+                this.innerHTML = '▶️ Resume Rotation';
+                isRotating = false;
+            } else {
+                cube.style.animationPlayState = 'running';
+                this.innerHTML = '⏸️ Pause Rotation';
+                isRotating = true;
+            }
+        });
+
+        // Speed Controls
+        document.getElementById('rotate-slow').addEventListener('click', function() {
+            rotationSpeed = 60;
+            cube.style.animationDuration = rotationSpeed + 's';
+            document.getElementById('rotate-fast').style.opacity = '0.7';
+            this.style.opacity = '1';
+            this.style.background = 'rgba(255, 105, 180, 0.4)';
+        });
+
+        document.getElementById('rotate-fast').addEventListener('click', function() {
+            rotationSpeed = 15;
+            cube.style.animationDuration = rotationSpeed + 's';
+            document.getElementById('rotate-slow').style.opacity = '0.7';
+            this.style.opacity = '1';
+            this.style.background = 'rgba(255, 105, 180, 0.4)';
+        });
+
+        // Manual controls removed per user request; cube auto-rotates only
+
+        // Cube hover 3D tilt effect
+        cube.addEventListener('mousemove', (e) => {
+            if (!isRotating) return;
+            
+            const rect = cube.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateY = (x - centerX) / 50;
+            const rotateX = (centerY - y) / 50;
+            
+            cube.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+            cube.style.transition = 'transform 0.1s ease';
+        });
+
+        cube.addEventListener('mouseleave', () => {
+            if (!isRotating) return;
+            
+            cube.style.transform = 'rotateY(0deg) rotateX(10deg)';
+            cube.style.transition = 'transform 0.5s ease';
+        });
+        
+        // ====== HER PHOTO & MISSING MESSAGE TIMING ======
+        // Show photo after 3 seconds
+        setTimeout(function() {
+            var photo = document.getElementById('her-photo');
+            if(photo) {
+                photo.style.display = 'block';
+            }
+        }, 3000);
+
+        // Show missing message at the very end (after 15 seconds)
+        setTimeout(function() {
+            var msg = document.getElementById('missing-msg');
+            if(msg) {
+                msg.style.display = 'block';
+                setTimeout(function() {
+                    msg.style.opacity = '1';
+                    msg.style.transform = 'translateY(0)';
+                }, 100);
+                
+                // Add floating hearts around the message
+                for(let i = 0; i < 15; i++) {
+                    setTimeout(function() {
+                        var heart = document.createElement('div');
+                        heart.innerHTML = '💖';
+                        heart.style.position = 'fixed';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.bottom = '50px';
+                        heart.style.fontSize = '20px';
+                        heart.style.opacity = '0.7';
+                        heart.style.animation = 'floatUp 4s ease-in forwards';
+                        heart.style.zIndex = '999';
+                        document.body.appendChild(heart);
+                        
+                        setTimeout(function() {
+                            heart.remove();
+                        }, 4000);
+                    }, i * 300);
+                }
+            }
+        }, 15000);
+
+        // Floating hearts animation
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const hearts = ['💖', '💕', '💗', '💓', '💘', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+        
+        // Load confetti library dynamically and launch a small celebratory burst
+        function loadConfettiAndLaunch() {
+            try {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js';
+                s.onload = () => {
+                    try {
+                        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+                        setTimeout(() => confetti({ particleCount: 60, spread: 80, origin: { x: 0.2, y: 0.6 } }), 400);
+                    } catch (e) {
+                        // ignore if confetti not available
+                    }
+                };
+                document.head.appendChild(s);
+            } catch (e) {
+                // ignore
+            }
+        }
+        loadConfettiAndLaunch();
+        
+        // Music Player - Simplified auto-play
+        const audio = new Audio('aud.mp3');
+        audio.loop = true;
+        audio.volume = 0.5; // Set a moderate volume level
+
+        // Try to play when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const playPromise = audio.play();
+
+            // Handle autoplay restrictions
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    // Autoplay was prevented - try again on first user interaction
+                    const enableAudio = () => {
+                        audio.play().then(() => {
+                            window.removeEventListener('click', enableAudio);
+                            window.removeEventListener('touchstart', enableAudio);
+                        }).catch(() => {});
+                    };
+                    window.addEventListener('click', enableAudio, { once: true });
+                    window.addEventListener('touchstart', enableAudio, { once: true });
+                });
+            }
+        });
+
+        // Ensure audio can start after hosting: listen for first user gesture
+        function unlockAudioOnFirstGesture() {
+            const unlock = () => {
+                try {
+                    audio.muted = false;
+                    audio.play().then(() => {
+                    }).catch(() => {
+                        // still blocked, user can press play
+                    });
+                } catch (e) {}
+            };
+
+            ['click', 'touchstart', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, function handler() {
+                    unlock();
+                    ['click', 'touchstart', 'keydown'].forEach(ev => window.removeEventListener(ev, handler));
+                }, { once: true, passive: true });
+            });
+
+            // Also try to resume when the page becomes visible again
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    audio.play().catch(() => {});
+                }
+            });
+        }
+
+        unlockAudioOnFirstGesture();
+
+        // Wire music controls (play / pause / mute) and start-on-scroll
+        const playBtn = document.getElementById('play-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const muteBtn = document.getElementById('mute-btn');
+
+        if (playBtn) playBtn.addEventListener('click', () => { try { audio.muted = false; audio.play().catch(() => {}); } catch (e) {} });
+        if (pauseBtn) pauseBtn.addEventListener('click', () => { try { audio.pause(); } catch (e) {} });
+        if (muteBtn) muteBtn.addEventListener('click', () => { try { audio.muted = !audio.muted; if (!audio.muted) audio.play().catch(() => {}); } catch (e) {} });
+
+        // Attempt to play when the user scrolls the page (one-time listener)
+        function playOnFirstScroll() {
+            const onScroll = () => {
+                try { audio.play().catch(() => {}); } catch (e) {}
+                window.removeEventListener('scroll', onScroll);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+        }
+        playOnFirstScroll();
+
+        // Crossfade when navigating to sorry page via footer heart
+        (function setupCrossfadeToSorry(){
+            const heart = document.querySelector('.heartbeat');
+            if (!heart) return;
+            heart.addEventListener('click', function (e) {
+                // only intercept primary clicks
+                if (e.button !== 0) return;
+                e.preventDefault();
+                try { sessionStorage.setItem('navigatedFrom', 'birthday-to-sorry'); } catch(e){}
+                // fade out current audio over 600ms, then navigate
+                try {
+                    const start = Date.now();
+                    const fromVol = audio.volume;
+                    const dur = 600;
+                    const tick = setInterval(() => {
+                        const t = Math.min(1, (Date.now() - start) / dur);
+                        audio.volume = fromVol * (1 - t);
+                        if (t >= 1) {
+                            clearInterval(tick);
+                            try { audio.pause(); } catch(e){}
+                            // navigate after fade completes
+                            window.location.href = heart.getAttribute('href');
+                        }
+                    }, 20);
+                } catch(e) { window.location.href = heart.getAttribute('href'); }
+            });
+        })();
+        
+        // Replace placeholders with actual content
+        document.addEventListener('DOMContentLoaded', function() {
+            // Replace with her name
+            const herName = "Chinna Pilla "; // Change this to her name
+            document.querySelectorAll('.highlight').forEach(el => {
+                if (el.textContent.includes('[Her Name]')) {
+                    el.textContent = el.textContent.replace('[Her Name]', herName);
+                }
+            });
+            
+            // Replace your name
+            const yourName = "Sorry For Everything😞 "; // Change this to your name
+            document.querySelectorAll('p').forEach(el => {
+                if (el.textContent.includes('[Your Name]')) {
+                    el.textContent = el.textContent.replace('[Your Name]', yourName);
+                }
+            });
+        });
+        
+        // Mobile touch support
+        let isMobile = 'ontouchstart' in window;
+        if (isMobile) {
+            document.querySelectorAll('.cursor, .cursor-follower').forEach(el => {
+                el.style.display = 'none';
+            });
+        } 
+        // Add floatUp animation for missing message hearts
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+                100% { transform: translateY(-100px) rotate(20deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html> 
